@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080a">
+  <title>Ready or Not | مركز العمليات التكتيكي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #08080a;
+      --card: #111114;
+      --panel: #16161b;
+      --border: #282830;
+      --red: #d90429;
+      --white: #f5f3f1;
+      --muted: #99959d;
+      --mono: "Chakra Petch", sans-serif;
+      --display: "Oswald", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 78px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: "Cairo", sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+
+    .wrap {
+      width: min(1160px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    .scan {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      opacity: .055;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,.16) 0 1px,
+        transparent 1px 4px
+      );
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 2px;
+      width: 0;
+      z-index: 60;
+      background: linear-gradient(90deg, transparent, var(--red), #ff4b62);
+      box-shadow: 0 0 12px var(--red);
+    }
+
+    header {
+      height: 76px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 max(24px, calc((100vw - 1160px) / 2));
+      background: rgba(8,8,10,.93);
+      border-bottom: 1px solid #252329;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+
+    .mark {
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 1px solid #8c1025;
+      color: var(--red);
+      font-size: 19px;
+    }
+
+    .mark::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid #53202a;
+      border-radius: 50%;
+    }
+
+    .brand strong {
+      display: block;
+      direction: ltr;
+      font: 700 20px/1 var(--display);
+      letter-spacing: .1em;
+    }
+
+    .brand strong i {
+      color: #7c7980;
+      font-style: normal;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: 5px;
+      color: #777;
+      direction: ltr;
+      font: 500 8px var(--mono);
+      letter-spacing: .12em;
+    }
+
+    .nav {
+      display: flex;
+      gap: 26px;
+      color: #bbb8be;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav a:hover { color: #fff; }
+
+    .head-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid #7f1125;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .menu {
+      display: none;
+      padding: 8px 10px;
+      background: #111114;
+      border: 1px solid #38343c;
+    }
+
+    .hero {
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid #252329;
+      background:
+        linear-gradient(90deg, #08080a 0%, rgba(8,8,10,.87) 37%, rgba(8,8,10,.5) 72%, #08080a 100%),
+        linear-gradient(0deg, #08080a, transparent 55%),
+        url("https://files.manuscdn.com/search-media/310519663297440775/XHrN8ygaXHj5RsGhi2UWz2/JEJzBeJmRQb6YTbDYnXHAb.jpg") center 42% / cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image:
+        linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(transparent, black 18%, black 80%, transparent);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 35px;
+      align-items: center;
+      padding: 78px 0;
+    }
+
+    .eyebrow, .kicker {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #e2445b;
+      font: 600 10px var(--mono);
+      letter-spacing: .12em;
+    }
+
+    .eyebrow {
+      width: max-content;
+      margin-bottom: 22px;
+      padding: 8px 12px;
+      border: 1px solid #57202b;
+      background: #d9042910;
+    }
+
+    .hero h1 {
+      margin: 0;
+      direction: ltr;
+      text-align: right;
+      font: 700 clamp(62px, 9vw, 110px)/.83 var(--display);
+      letter-spacing: .03em;
+    }
+
+    .hero h1 span { color: #85828a; font-weight: 500; }
+    .hero h1 b { color: var(--red); }
+
+    .rule {
+      position: relative;
+      height: 2px;
+      max-width: 500px;
+      margin: 25px 0 17px;
+      background: #353239;
+    }
+
+    .rule::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40%;
+      height: 2px;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .lede {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.8;
+      font-weight: 700;
+    }
+
+    .lede strong { font-weight: 900; }
+
+    .desc {
+      max-width: 470px;
+      margin: 7px 0 0;
+      color: #aaa6ae;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .actions {
+      display: flex;
+      gap: 11px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      min-height: 45px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 18px;
+      border: 1px solid #514d55;
+      background: #121215;
+      font-size: 11px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .primary { background: var(--red); border-color: var(--red); }
+    .primary:hover { background: #b80020; }
+
+    .meta {
+      display: flex;
+      gap: 20px;
+      margin-top: 25px;
+      color: #85818a;
+      direction: ltr;
+      font: 500 8px var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .side {
+      justify-self: end;
+      width: min(100%, 330px);
+      padding-top: 70px;
+    }
+
+    .radio-card {
+      padding: 17px;
+      border: 1px solid #ffffff2b;
+      background: #0d0d10d9;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+    }
+
+    .radio-top, .radio-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #aaa;
+      font: 500 9px var(--mono);
+    }
+
+    .radio-top b { color: #eee; }
+
+    .wave {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3px;
+      margin: 17px 0;
+      border-block: 1px solid #ffffff14;
+    }
+
+    .wave i {
+      width: 3px;
+      background: linear-gradient(#ed334e, #6b1020);
+      animation: wave 1.3s ease-in-out infinite alternate;
+    }
+
+    .wave i:nth-child(3n) { animation-delay: .35s; }
+    .wave i:nth-child(4n) { animation-delay: .7s; }
+
+    .radio-bottom strong {
+      direction: ltr;
+      font: 600 10px var(--mono);
+    }
+
+    .coords {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: #999;
+      direction: ltr;
+      font: 500 9px var(--mono);
+    }
+
+    .coords small {
+      display: block;
+      margin-top: 6px;
+      color: #777;
+      font-size: 8px;
+    }
+
+    .scroll {
+      position: absolute;
+      right: 0;
+      bottom: 20px;
+      color: #85818a;
+      font-size: 9px;
+    }
+
+    .artwork-section {
+      padding: 20px 0 0;
+      background: linear-gradient(180deg, #08080a, #0b0b0e);
+    }
+
+    .artwork-frame {
+      overflow: hidden;
+      border: 1px solid #51212b;
+      background: #08080a;
+      box-shadow: 0 18px 52px rgba(0,0,0,.35);
+    }
+
+    .artwork-label, .artwork-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 13px;
+      color: #a7a2aa;
+      direction: ltr;
+      font: 500 9px var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .artwork-label { border-bottom: 1px solid #ffffff12; }
+
+    .user-artwork {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 440px;
+      object-fit: contain;
+      background: #050506;
+    }
+
+    .artwork-caption {
+      border-top: 1px solid #ffffff12;
+      color: #8d8891;
+    }
+
+    .artwork-caption span:first-child {
+      color: #e8e4e7;
+      font-weight: 700;
+    }
+
+    .strip {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px max(24px, calc((100vw - 1160px) / 2));
+      border-bottom: 1px solid #252329;
+      background: #d9042908;
+    }
+
+    .strip-title {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .strip-title span {
+      color: var(--red);
+      font: 600 9px var(--mono);
+    }
+
+    .strip-title b { font-size: 13px; }
+
+    .stats {
+      display: flex;
+      gap: 27px;
+    }
+
+    .stats span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats b { font: 600 21px var(--display); }
+    .stats small { color: #888; font-size: 9px; }
+
+    .section { padding: 82px 0; }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 25px;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2, .services-intro h2, .archive-head h2, .contact-intro h2 {
+      margin: 9px 0 0;
+      font-size: clamp(34px, 4.5vw, 50px);
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .section-head h2 span, .services-intro h2 span,
+    .archive-head h2 span, .contact-intro h2 span {
+      color: #85818a;
+    }
+
+    .section-head p {
+      max-width: 250px;
+      margin-bottom: 3px;
+      color: #a09ca4;
+      font-size: 11px;
+      line-height: 1.9;
+    }
+
+    .dossiers { background: linear-gradient(#0c0c0f, #08080a); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .person {
+      height: 305px;
+      position: relative;
+      overflow: hidden;
+      padding: 16px;
+      border: 1px solid #302d35;
+      background:
+        radial-gradient(circle at 85% 17%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 43%),
+        linear-gradient(145deg, #17161b, #0e0e11);
+      text-align: right;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .person:hover, .person.open {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .person-top, .person-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #85818a;
+      font: 500 9px var(--mono);
+    }
+
+    .symbol {
+      display: block;
+      margin: 24px 0 7px;
+      color: var(--accent);
+      font-size: 66px;
+      line-height: 1;
+    }
+
+    .person h3 {
+      margin: 0;
+      font-size: 25px;
+      line-height: 1.2;
+    }
+
+    .person .en {
+      display: block;
+      margin-top: 5px;
+      color: var(--accent);
+      direction: ltr;
+      text-align: right;
+      font: 600 10px var(--mono);
+      letter-spacing: .12em;
+    }
+
+    .role {
+      margin-top: 8px;
+      color: #aaa6ae;
+      font-size: 10px;
+    }
+
+    .person-bottom {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      left: 16px;
+      padding-top: 10px;
+      border-top: 1px solid #343139;
+    }
+
+    .person-bottom b {
+      color: #eee;
+      font: 600 9px var(--mono);
+    }
+
+    .details {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 17px;
+      background: linear-gradient(160deg, #17161a, #0d0d10);
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s;
+    }
+
+    .person.open .details {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      color: #999;
+      font: 500 8px var(--mono);
+    }
+
+    .detail-top em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .details blockquote {
+      margin: 22px 0 9px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+
+    .details p {
+      margin: 0;
+      color: #aaa;
+      font-size: 9px;
+      line-height: 1.9;
+    }
+
+    .method {
+      margin-top: auto;
+      padding-top: 9px;
+      border-top: 1px solid #343139;
+      color: #aaa;
+      font-size: 9px;
+      line-height: 1.7;
+    }
+
+    .method b {
+      display: block;
+      color: var(--accent);
+      font: 600 8px var(--mono);
+    }
+
+    .hint {
+      margin-top: 14px;
+      color: #777;
+      font-size: 9px;
+    }
+
+    .services {
+      border-block: 1px solid #252329;
+      background: #0b0b0e;
+    }
+
+    .service-layout {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 75px;
+    }
+
+    .services-intro h2 { font-size: 48px; }
+
+    .services-intro p, .contact-intro p {
+      margin-top: 12px;
+      color: #a09ca4;
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    .stamp {
+      width: max-content;
+      margin-top: 24px;
+      padding: 11px 14px;
+      border: 1px solid #39353e;
+      color: var(--red);
+      font: 500 8px/1.6 var(--mono);
+    }
+
+    .stamp b { color: #ddd; }
+
+    .service-list { border-top: 1px solid #39353e; }
+
+    .service {
+      display: grid;
+      grid-template-columns: 30px 34px 1fr 18px;
+      align-items: start;
+      gap: 12px;
+      padding: 20px 0;
+      border-bottom: 1px solid #343139;
+      transition: .2s;
+    }
+
+    .service:hover { padding-inline: 8px; }
+    .roman { color: var(--red); font: 600 11px var(--mono); }
+
+    .service-icon {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #39353e;
+      color: #ccc;
+    }
+
+    .service small {
+      color: #7e7982;
+      font: 500 8px var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .service h3 {
+      margin: 3px 0 4px;
+      font-size: 14px;
+    }
+
+    .service p {
+      margin: 0;
+      color: #a09ca4;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .arr { color: #777; }
+
+    .archive {
+      padding: 76px 0;
+      background: radial-gradient(ellipse at 50% 100%, #d9042910, transparent 50%);
+    }
+
+    .archive-wrap { max-width: 880px; }
+
+    .archive-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .archive-head h2 { font-size: 39px; }
+
+    .case {
+      color: #999;
+      direction: ltr;
+      text-align: left;
+      font: 500 9px/1.7 var(--mono);
+    }
+
+    .case b { color: #eee; }
+
+    .panel {
+      padding: 18px 22px;
+      border: 1px solid #39353e;
+      background: #111114;
+    }
+
+    .panel-top {
+      display: flex;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #333039;
+      color: #ccc;
+      font-size: 10px;
+    }
+
+    .file {
+      display: grid;
+      grid-template-columns: 48px 1fr 70px 15px;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #ffffff0c;
+      font-size: 10px;
+    }
+
+    .file .id { color: #888; font: 500 10px var(--mono); }
+
+    .status {
+      padding: 4px;
+      border: 1px solid #45414a;
+      color: #aaa;
+      text-align: center;
+      font: 600 8px var(--mono);
+    }
+
+    .status.active {
+      border-color: #762032;
+      background: #d9042914;
+      color: #ed5367;
+    }
+
+    .key-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 9px 14px;
+      padding-top: 18px;
+    }
+
+    .key-form label { font-size: 10px; font-weight: 700; }
+
+    .key-row { display: flex; gap: 6px; }
+
+    .key-row input, .request-form input, .request-form select,
+    .request-form textarea {
+      width: 100%;
+      min-width: 0;
+      padding: 10px 12px;
+      border: 1px solid #39353e;
+      outline: none;
+      background: #09090b;
+      color: #eee;
+      font-size: 10px;
+    }
+
+    .key-row input:focus, .request-form :focus { border-color: var(--red); }
+
+    .key-row button {
+      padding: 0 12px;
+      border: 0;
+      background: #27232b;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .key-row button:hover { background: var(--red); }
+
+    .key-result {
+      grid-column: 1 / -1;
+      min-height: 14px;
+      margin: 0;
+      color: #8c8790;
+      font-size: 9px;
+    }
+
+    .key-result.ok { color: #e1bd60; }
+    .key-result.bad { color: #f06978; }
+
+    .contact {
+      border-top: 1px solid #252329;
+      background: #0d0d10;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr .85fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .contact-intro h2 { font-size: 43px; }
+
+    .note {
+      margin-top: 22px;
+      padding: 8px 12px;
+      border-right: 2px solid var(--red);
+      color: #aaa;
+      font-size: 9px;
+      line-height: 1.8;
+    }
+
+    .request {
+      border: 1px solid #38343c;
+      background: #111114;
+    }
+
+    .request-head {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 15px;
+      border-bottom: 1px solid #38343c;
+      color: #aaa;
+      font: 500 8px var(--mono);
+    }
+
+    .request-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 17px;
+    }
+
+    .request-form label {
+      margin-top: 4px;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .request-form label i {
+      color: var(--red);
+      font-style: normal;
+    }
+
+    .request-form textarea { resize: vertical; }
+
+    .submit {
+      min-height: 42px;
+      margin-top: 6px;
+      border: 0;
+      background: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .privacy {
+      margin: 0;
+      color: #777;
+      text-align: center;
+      font-size: 8px;
+    }
+
+    .confirmation {
+      padding: 34px 22px;
+      text-align: center;
+    }
+
+    .confirmation h3 { margin: 5px; }
+
+    .confirmation p {
+      color: #aaa;
+      font-size: 10px;
+      line-height: 1.8;
+    }
+
+    .confirmation button {
+      padding: 8px 12px;
+      border: 1px solid #444;
+      background: transparent;
+      font-size: 9px;
+    }
+
+    footer {
+      padding: 22px 0 13px;
+      border-top: 1px solid #302d35;
+    }
+
+    .foot-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .foot-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border: 1px solid #39353e;
+      background: transparent;
+      font-size: 9px;
+    }
+
+    .foot-btn:hover { border-color: var(--red); }
+
+    .foot-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 17px;
+      padding-top: 11px;
+      border-top: 1px solid #222027;
+      color: #777;
+      direction: ltr;
+      font: 500 8px var(--mono);
+      letter-spacing: .07em;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 80;
+      padding: 11px 15px;
+      border: 1px solid #49444e;
+      background: #202027;
+      font-size: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: .2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes wave {
+      to { transform: scaleY(.4); opacity: .5; }
+    }
+
+    @media (max-width: 900px) {
+      .nav { gap: 15px; }
+      .hero-inner { grid-template-columns: 1fr .65fr; gap: 20px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .service-layout { gap: 35px; }
+      .contact-layout { gap: 35px; }
+    }
+
+    @media (max-width: 650px) {
+      html { scroll-padding-top: 66px; }
+      .wrap { width: calc(100% - 34px); }
+      header { height: 64px; padding: 0 16px; gap: 9px; }
+      .brand strong { font-size: 17px; }
+      .brand small { font-size: 7px; }
+      .mark { width: 33px; height: 33px; }
+      .menu { display: block; margin-inline-start: auto; }
+      .head-cta { padding: 8px; font-size: 8px; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 63px;
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 18px;
+        border-bottom: 1px solid #38343c;
+        background: #111114;
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 2px; border-bottom: 1px solid #ffffff0c; }
+      .nav a:last-child { border: 0; }
+      .hero {
+        min-height: 620px;
+        background-position: 57% center;
+        background-image:
+          linear-gradient(90deg, #08080af0, #08080ab5),
+          linear-gradient(0deg, #08080a, transparent 65%),
+          url("https://files.manuscdn.com/search-media/310519663297440775/XHrN8ygaXHj5RsGhi2UWz2/JEJzBeJmRQb6YTbDYnXHAb.jpg");
+      }
+      .hero-inner { display: block; padding: 78px 0; }
+      .hero h1 { font-size: clamp(58px, 16vw, 86px); }
+      .lede { font-size: 16px; }
+      .desc { font-size: 10px; }
+      .side { display: none; }
+      .meta { gap: 11px; font-size: 7px; }
+      .scroll { bottom: 16px; }
+      .strip {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 17px;
+      }
+      .strip-title { gap: 10px; }
+      .strip-title b { font-size: 10px; }
+      .stats { width: 100%; justify-content: space-between; gap: 4px; }
+      .stats b { font-size: 18px; }
+      .stats small { font-size: 8px; }
+      .section { padding: 62px 0; }
+      .section-head { display: block; }
+      .section-head h2 { font-size: 37px; }
+      .section-head p { margin-top: 8px; }
+      .cards { gap: 8px; }
+      .person { height: 290px; padding: 12px; }
+      .symbol { margin-top: 25px; font-size: 58px; }
+      .person h3 { font-size: 21px; }
+      .person .en { font-size: 8px; }
+      .role, .person-bottom { font-size: 8px; }
+      .details { padding: 13px; }
+      .details blockquote { margin: 17px 0 7px; font-size: 11px; }
+      .details p, .method { font-size: 8px; }
+      .services-intro h2 { font-size: 39px; }
+      .service-layout { grid-template-columns: 1fr; gap: 22px; }
+      .service {
+        grid-template-columns: 22px 30px 1fr 12px;
+        gap: 8px;
+        padding: 16px 0;
+      }
+      .service-icon { width: 29px; height: 29px; }
+      .service h3 { font-size: 12px; }
+      .service p { font-size: 9px; }
+      .service small { font-size: 7px; }
+      .archive { padding: 60px 0; }
+      .archive-head h2 { font-size: 32px; }
+      .panel { padding: 14px 10px; }
+      .file {
+        grid-template-columns: 33px 1fr 52px 10px;
+        gap: 6px;
+        font-size: 8px;
+      }
+      .status { padding: 3px 2px; font-size: 7px; }
+      .key-form { grid-template-columns: 1fr; gap: 8px; }
+      .key-form label { margin-top: 0; }
+      .contact-layout { grid-template-columns: 1fr; gap: 25px; }
+      .contact-intro h2 { font-size: 37px; }
+      .foot-main { flex-wrap: wrap; }
+      .foot-main .brand { width: 100%; }
+      .foot-btn { padding: 8px; font-size: 8px; }
+      .foot-bottom { flex-direction: column; gap: 6px; font-size: 7px; }
+    }
+
+    @media (max-width: 370px) {
+      .cards { grid-template-columns: 1fr; }
+      .person { height: 280px; }
+      .head-cta { display: none; }
+      .actions { flex-direction: column; }
+      .actions .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"></div>
+
+  <header>
+    <a class="brand" href="#home" aria-label="Ready or Not — الرئيسية">
+      <span class="mark">⊕</span>
+      <span>
+        <strong>READY <i>OR</i> NOT</strong>
+        <small>TACTICAL COMMUNITY FILES</small>
+      </span>
+    </a>
+
+    <button class="menu" id="menuButton" aria-label="فتح القائمة">☰</button>
+
+    <nav class="nav" id="nav">
+      <a href="#dossiers">الشخصيات</a>
+      <a href="#services">ماذا نقدم</a>
+      <a href="#archive">السجل</a>
+      <a href="#request">تقديم طلب</a>
+    </nav>
+
+    <a class="head-cta" href="#request"><span class="dot"></span> افتح ملفك　↖</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> غرفة العمليات　/　ملف تعريفي</div>
+          <h1>READY <span>OR</span><br><b>NOT</b><span style="color:#d90429">_</span></h1>
+          <div class="rule"></div>
+          <p class="lede">الاستعداد ليس خيارًا.<br><strong>إنه ما يصنع الفارق حين يبدأ كل شيء.</strong></p>
+          <p class="desc">مساحة تجمع الفرق، تنظّم المواجهات، وتحوّل كل عملية إلى تجربة تستحق أن تُروى.</p>
+          <div class="actions">
+            <a class="btn primary" href="#dossiers">اكتشف الملفات　↙</a>
+            <a class="btn" href="#services"><span style="color:#d90429">▶</span> ماذا نقدم</a>
+          </div>
+          <div class="meta">
+            <span>● COMMUNITY OPERATIONS</span>
+            <span>FILE Nº 00 / ACTIVE</span>
+          </div>
+        </div>
+
+        <div class="side">
+          <div class="radio-card">
+            <div class="radio-top"><b>◉　ON AIR</b><span>CHANNEL 00</span></div>
+            <div class="wave" aria-label="مؤشر بث تجريبي"></div>
+            <div class="radio-bottom"><span>التردد الميداني</span><strong>READY // 00</strong></div>
+          </div>
+          <div class="coords"><span>34° 03' 08.6" N</span><span>118° 14' 37.9" W</span></div>
+          <div class="coords"><small>LOS SUENOS · FIELD UNIT</small></div>
+        </div>
+
+        <a class="scroll" href="#dossiers">مرّر لاستكشاف الملفات　⌄</a>
+      </div>
+    </section>
+
+    <section class="artwork-section" aria-label="صورة Ready or Not">
+      <div class="wrap artwork-frame">
+        <div class="artwork-label"><span class="dot"></span> FIELD VISUAL / READY OR NOT</div>
+        <img
+          class="user-artwork"
+          src="https://files.manuscdn.com/search-media/310519663297440775/XHrN8ygaXHj5RsGhi2UWz2/vMEfysUwWQLaJMTYVRTMwQ.jpg"
+          alt="ملصق Ready or Not: الشعار بجانب عنصر تكتيكي في مشهد مطري داكن"
+        >
+        <div class="artwork-caption"><span>READY OR NOT</span><span>FIELD FILE Nº 00</span></div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="strip-title"><span>مهمتنا</span><b>تنظيم اللعب. رفع المستوى. بناء الثقة.</b></div>
+      <div class="stats">
+        <span><b>04</b><small>ملفات أساسية</small></span>
+        <span><b>04</b><small>مجالات دعم</small></span>
+        <span><i class="dot" style="background:#56c585"></i><small>النظام جاهز</small></span>
+      </div>
+    </section>
+
+    <section class="section dossiers" id="dossiers">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker">01 / PERSONNEL FILES</span>
+            <h2>أربع شخصيات.<br><span>رؤية واحدة.</span></h2>
+          </div>
+          <p>لكل ملف طريقته في قراءة الميدان. اضغط على البطاقة لفتح التفاصيل.</p>
+        </div>
+
+        <div class="cards">
+          <article class="person" style="--accent:#d90429" tabindex="0" role="button" aria-expanded="false">
+            <div class="person-top"><span>PERSONNEL / 01</span><span>▣</span></div>
+            <span class="symbol">♛</span>
+            <h3>التاج</h3>
+            <span class="en">THE CROWN</span>
+            <div class="role">العقل المدبّر · طريق الملك</div>
+            <div class="person-bottom"><span>CLASSIFIED</span><b>فتح الملف　↙</b></div>
+            <div class="details">
+              <div class="detail-top"><span>DOSSIER / 01</span><em>THE CROWN</em></div>
+              <blockquote>«لستُ شريراً؛ أنا فقط أعيد ترتيب العالم بيدٍ لا ترتجف.»</blockquote>
+              <p>يرى النظام عيباً في التصميم، والتغيير عنده هندسة دقيقة. يحرّك القطع من خلف الستار، ويترك للآخرين أن يظنوا أنهم اختاروا بأنفسهم.</p>
+              <div class="method"><b>المنهج</b>التخطيط طويل المدى · هندسة القواعد · الكاريزما الصامتة</div>
+            </div>
+          </article>
+
+          <article class="person" style="--accent:#8b98aa" tabindex="0" role="button" aria-expanded="false">
+            <div class="person-top"><span>PERSONNEL / 02</span><span>▣</span></div>
+            <span class="symbol">▢</span>
+            <h3>الوعاء</h3>
+            <span class="en">THE VESSEL</span>
+            <div class="role">الأداة الصامتة · طريق الظل</div>
+            <div class="person-bottom"><span>CLASSIFIED</span><b>فتح الملف　↙</b></div>
+            <div class="details">
+              <div class="detail-top"><span>DOSSIER / 02</span><em>THE VESSEL</em></div>
+              <blockquote>«المشاعر ضجيج. الحساب هو الصمت الذي يسبق النتيجة.»</blockquote>
+              <p>يقرأ الموقف ببرود، ويدير الموارد بصبر. لا يبحث عن انتصار صاخب؛ يترك للخصم أن يستنزف خياراته بنفسه.</p>
+              <div class="method"><b>المنهج</b>القراءة الباردة · إدارة الموارد · الصبر الاستراتيجي</div>
+            </div>
+          </article>
+
+          <article class="person" style="--accent:#f59e0b" tabindex="0" role="button" aria-expanded="false">
+            <div class="person-top"><span>PERSONNEL / 03</span><span>▣</span></div>
+            <span class="symbol">◎</span>
+            <h3>العدسة</h3>
+            <span class="en">THE LENS</span>
+            <div class="role">العين المفكّكة · طريق العين</div>
+            <div class="person-bottom"><span>CLASSIFIED</span><b>فتح الملف　↙</b></div>
+            <div class="details">
+              <div class="detail-top"><span>DOSSIER / 03</span><em>THE LENS</em></div>
+              <blockquote>«التفاصيل الصغيرة هي التي تفضح الصورة الكبيرة.»</blockquote>
+              <p>يرى ما يفوت الآخرين، ويفكّ الخيوط من طرفها الخفي. يربط بين إشارات متناثرة حتى تصبح الحقيقة واضحة كخريطة العملية.</p>
+              <div class="method"><b>المنهج</b>الاستنباط · الملاحظة الدقيقة · ربط النقاط</div>
+            </div>
+          </article>
+
+          <article class="person" style="--accent:#8a78c0" tabindex="0" role="button" aria-expanded="false">
+            <div class="person-top"><span>PERSONNEL / 04</span><span>▣</span></div>
+            <span class="symbol">⌇</span>
+            <h3>الخيط</h3>
+            <span class="en">THE THREAD</span>
+            <div class="role">الظل الرابط · طريق الوشيجة</div>
+            <div class="person-bottom"><span>CLASSIFIED</span><b>فتح الملف　↙</b></div>
+            <div class="details">
+              <div class="detail-top"><span>DOSSIER / 04</span><em>THE THREAD</em></div>
+              <blockquote>«أنا اللحظة التي تدرك فيها أنك لم تكن تلعب اللعبة قط.»</blockquote>
+              <p>لا اسم ولا أثر. هو المسار الذي تتصل عبره الخيوط، والنظام الذي يجعل كل فرد يؤدي دوره دون أن يحتاج إلى الظهور.</p>
+              <div class="method"><b>المنهج</b>إدارة الخفاء · هندسة التقاطعات · الحضور بالغياب</div>
+            </div>
+          </article>
+        </div>
+        <p class="hint">اضغط على أي ملف لعرض التفاصيل　·　ACCESS LEVEL: PUBLIC BRIEF</p>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap service-layout">
+        <div class="services-intro">
+          <span class="kicker">02 / WHAT WE DO</span>
+          <h2>الميدان لا<br>يُدار <span>بالصدفة.</span></h2>
+          <p>نقدّم للفرق أدوات واضحة ومساحة عادلة للمنافسة والتطوّر — من أول تحدٍّ إلى مراجعة ما بعد العملية.</p>
+          <div class="stamp">◈　FOUR PILLARS<br>　 <b>ONE STANDARD</b></div>
+        </div>
+
+        <div class="service-list">
+          <article class="service">
+            <span class="roman">I</span><span class="service-icon">⬡</span>
+            <div><small>FAIR PLAY · CLEAR CALLS</small><h3>تحكيم المواجهات والتحديات</h3><p>إدارة المواجهات والنزاعات بين الفرق بمعايير واضحة ومحايدة، لتبقى المنافسة قوية والنتيجة عادلة.</p></div>
+            <span class="arr">←</span>
+          </article>
+          <article class="service">
+            <span class="roman">II</span><span class="service-icon">⊕</span>
+            <div><small>OPERATIONS · PUZZLES</small><h3>هندسة الفعاليات والألغاز</h3><p>تصميم سيناريوهات تفاعلية وألغاز وبطولات تختبر التفكير والعمل الجماعي تحت الضغط.</p></div>
+            <span class="arr">←</span>
+          </article>
+          <article class="service">
+            <span class="roman">III</span><span class="service-icon">⌘</span>
+            <div><small>TOOLS · TEAM SYSTEMS</small><h3>بناء الأدوات والتنظيم</h3><p>تجهيز أدوات تنظيمية تساعد قادة الفرق على توزيع الأدوار وضبط الاستعداد بكفاءة.</p></div>
+            <span class="arr">←</span>
+          </article>
+          <article class="service">
+            <span class="roman">IV</span><span class="service-icon">◎</span>
+            <div><small>AFTER ACTION · RECORDS</small><h3>تقييم الأداء والتوثيق</h3><p>مراجعة أداء الفرق وتوثيق إنجازاتها وملاحظاتها لتحديد نقاط القوة وفرص التطوير.</p></div>
+            <span class="arr">←</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="archive" id="archive">
+      <div class="wrap archive-wrap">
+        <div class="archive-head">
+          <div><span class="kicker">03 / THE ARCHIVE</span><h2>السجل <span>الميداني</span></h2></div>
+          <div class="case">CASE Nº 00<br><b>READY // NOT</b></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-top"><span>◈　سجل الملفات</span><span>LOCAL PREVIEW　●</span></div>
+          <div class="files">
+            <div class="file"><span class="id">#00</span><span>تفعيل البروتوكول الصفري</span><span class="status active">نشط</span><span>↗</span></div>
+            <div class="file"><span class="id">#01</span><span>ملفات الفرق المعتمدة</span><span class="status">مقيّد</span><span>↗</span></div>
+            <div class="file"><span class="id">#02</span><span>العملية القادمة</span><span class="status">مختوم</span><span>↗</span></div>
+            <div class="file"><span class="id">#03</span><span>سجل المحاولات</span><span class="status">مؤرشف</span><span>↗</span></div>
+          </div>
+
+          <form class="key-form" id="keyForm">
+            <label for="key">هل لديك مفتاح عبور؟</label>
+            <div class="key-row">
+              <input id="key" placeholder="أدخل المفتاح التجريبي" autocomplete="off">
+              <button type="submit">تحقّق　←</button>
+            </div>
+            <p class="key-result" id="keyResult">تلميح للمعاينة: READY00 أو 00</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="request">
+      <div class="wrap contact-layout">
+        <div class="contact-intro">
+          <span class="kicker">04 / SEND A BRIEF</span>
+          <h2>لديك عملية<br><span>تستحق التخطيط؟</span></h2>
+          <p>أرسل موجزًا عن احتياج فريقك. هذا النموذج للمعاينة فقط، ولا يرسل بيانات إلى أي جهة.</p>
+          <div class="note">لا توجد أرقام أو روابط تواصل مضافة بعد.<br><b>سنضيفها عند تزويدنا بها.</b></div>
+        </div>
+
+        <div class="request">
+          <div class="request-head"><span>●　ORACLE / INTAKE</span><span>ENCRYPTION: LOCAL</span></div>
+          <div id="requestContent">
+            <form class="request-form" id="requestForm">
+              <label for="team">اسم الفريق <i>*</i></label>
+              <input id="team" required placeholder="مثال: فريق ألفا">
+              <label for="type">نوع الطلب <i>*</i></label>
+              <select id="type" required>
+                <option value="" disabled selected>اختر مجال الدعم</option>
+                <option>تحكيم مواجهة أو تحدٍّ</option>
+                <option>تصميم فعالية أو لغز</option>
+                <option>أداة أو تنظيم فريق</option>
+                <option>تقييم أداء وتوثيق</option>
+              </select>
+              <label for="brief">موجز العملية <i>*</i></label>
+              <textarea id="brief" rows="4" required placeholder="اكتب ما يحتاج فريقك إليه..."></textarea>
+              <button class="submit" type="submit">إرسال الموجز　↖</button>
+              <p class="privacy">معاينة تفاعلية — لا يتم إرسال المعلومات أو تخزينها.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-main">
+        <a class="brand" href="#home">
+          <span class="mark">⊕</span>
+          <span><strong>READY <i>OR</i> NOT</strong><small>TACTICAL COMMUNITY FILES</small></span>
+        </a>
+        <button class="foot-btn" id="copySignature">▣　نسخ البصمة</button>
+        <a class="foot-btn" href="#home">العودة للأعلى　↖</a>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 READY OR NOT · COMMUNITY PROJECT</span>
+        <span>خارج الرقعة، داخل العملية.</span>
+        <span>NO CONTACT DETAILS ADDED</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const wave = document.querySelector(".wave");
+
+    for (let i = 0; i < 31; i++) {
+      const bar = document.createElement("i");
+      bar.style.height = `${10 + ((i * 19 + 7) % 34)}px`;
+      wave.appendChild(bar);
+    }
+
+    document.getElementById("menuButton").addEventListener("click", () => {
+      document.getElementById("nav").classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("nav").classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll(".person").forEach(card => {
+      const toggle = () => {
+        const open = card.classList.toggle("open");
+        card.setAttribute("aria-expanded", String(open));
+      };
+
+      card.addEventListener("click", toggle);
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggle();
+        }
+      });
+    });
+
+    document.getElementById("keyForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const value = document.getElementById("key").value.trim().toUpperCase();
+      const result = document.getElementById("keyResult");
+      const valid = value === "READY00" || value === "00";
+
+      result.textContent = valid
+        ? "✦ تم قبول المفتاح: هذا سجل تعريفي للمعاينة، ولا توجد ملفات داخلية فعلية."
+        : "مفتاح غير صحيح — تم تسجيل المحاولة في هذه المعاينة.";
+
+      result.className = `key-result ${valid ? "ok" : "bad"}`;
+    });
+
+    document.getElementById("requestForm").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("requestContent").innerHTML =
+        '<div class="confirmation"><span style="color:#d90429;font-size:24px">✦</span><h3>وصل الموجز.</h3><p>تم عرض التأكيد محليًا للمعاينة فقط؛ لم يُرسل الطلب ولم تُحفظ البيانات.</p><button type="button" onclick="location.reload()">إرسال موجز آخر　←</button></div>';
+    });
+
+    document.getElementById("copySignature").addEventListener("click", async () => {
+      const button = document.getElementById("copySignature");
+      const text = "— Ready or Not · خارج الرقعة، داخل العملية.";
+
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const input = document.createElement("textarea");
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+      }
+
+      button.textContent = "✓　تم نسخ البصمة";
+      setTimeout(() => button.textContent = "▣　نسخ البصمة", 2300);
+    });
+
+    window.addEventListener("scroll", () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      document.querySelector(".progress").style.width =
+        `${max > 0 ? scrollY / max * 100 : 0}%`;
+    }, { passive: true });
+  </script>
+</body>
+</html>
