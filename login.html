@@ -327,11 +327,11 @@ label{
     <img src="https://i.postimg.cc/MTbKbPM2/cdbe749f-9c8c-4f27-a64d-a4d4531f5715.jpg" alt="Ready or Not">
     
     <div class="hero-top">
-      <div class="logo">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit" aria-label="Back to Home">
         Ready or Not
         <div class="line"></div>
         <span>Beta</span>
-      </div>
+      </a>
       <div class="lang-switch">
         <button type="button" id="btn-en" class="active" onclick="setLang('en')">EN</button>
         <button type="button" id="btn-ar" onclick="setLang('ar')">عربي</button>
@@ -442,6 +442,11 @@ label{
       </div>
       <div id="msg-login">✓ Welcome back. Redirecting…</div>
     </form>
+
+    <!-- Back to home -->
+    <div class="footer-link" style="margin-top:18px;width:100%;max-width:420px;">
+      <a href="index.html" data-i18n="back_home">← Back to Home</a>
+    </div>
   </section>
 </div>
 
@@ -479,7 +484,8 @@ const i18n = {
     ph_password: "Min. 8 characters",
     ph_confirm: "Repeat password",
     msg_signup: "✓ Account created successfully. Welcome.",
-    msg_login: "✓ Welcome back. Redirecting…"
+    msg_login: "✓ Welcome back. Redirecting…",
+    back_home: "← Back to Home"
   },
   ar: {
     title: "إنشاء حسابك",
@@ -513,7 +519,8 @@ const i18n = {
     ph_password: "8 أحرف على الأقل",
     ph_confirm: "أعد كلمة المرور",
     msg_signup: "✓ تم إنشاء الحساب بنجاح. مرحباً بك.",
-    msg_login: "✓ أهلاً بعودتك. جاري التحويل…"
+    msg_login: "✓ أهلاً بعودتك. جاري التحويل…",
+    back_home: "← العودة للرئيسية"
   }
 };
 
